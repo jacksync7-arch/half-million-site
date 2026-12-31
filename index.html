@@ -259,6 +259,76 @@ img{user-select:none}
 .heroSlide,.filmStage>img,.stageCircle,.cupLogo,.scribble path,.reveal,.tabBtn,.cityBtn,.plusBtn,.toolBtn,.favBtn,.modalFav,.thumb,.roundCtl,.cardMedia>img{transition:none!important}
 .reveal{opacity:1;transform:none}
 *,*::before,*::after{transition-duration:.01ms!important;animation-duration:.01ms!important;animation-iteration-count:1!important}}
+/* frame-matched visual rebuild (v4 navigation motions preserved above) */
+:root{--cream:#FAF8F4}
+body{background:#FAF8F4}
+.hmHeader{padding:10px 28px;background:rgba(250,248,244,.94)}
+.logoBtn{font-size:30px}
+.navBtn{font-size:15px}
+.cartBtn{padding:6px 14px;min-height:40px;font-size:15px}
+.langBtn{min-height:40px}
+.hero{grid-template-columns:1fr 1fr;gap:20px;padding:18px 48px 24px}
+.heroText h1{font-size:clamp(48px,6vw,84px)}
+.heroCtas{margin-top:26px;gap:20px}
+.btnBlack{padding:11px 24px;min-height:46px}
+.btnGhost{min-height:46px}
+.playCircle{width:42px;height:42px}
+.stageWrap{width:min(500px,100%);justify-self:center}
+.stageCircle{width:100%;aspect-ratio:20/21;border-radius:0;display:block;background:transparent}
+.heroSlide{display:block}
+.heroCrop{width:100%;height:100%;object-fit:contain;display:block}
+.slideLabel{bottom:68px}
+.thumb{width:42px;height:42px}
+.roundCtl{width:40px;height:40px;font-size:26px}
+.carouselCtl{margin-top:16px}
+.marquee{padding:8px 0}
+.mqGroup{font-size:15px;gap:18px;padding-inline-end:18px}
+.menuSection{padding:40px 48px 14px}
+.sectionHead h2,.branchContent h2{font-size:clamp(36px,4.6vw,58px)}
+.toolBtn{width:38px;height:38px}
+.tabsRow{margin:2px 0 20px}
+.tabBtn{padding:7px 16px;min-height:38px;font-size:15px}
+.menuGrid{gap:28px 20px}
+.cardMedia{border-radius:16px;aspect-ratio:4/3.5}
+.favBtn{top:10px;width:38px;height:38px;background:rgba(255,253,248,.92)}
+.cardBody{padding-top:10px}
+.cardText h3{font-size:18px}
+.plusBtn{width:40px;height:40px}
+.storySection{margin-top:44px}
+.storyText{padding:54px 48px}
+.storyText h2{font-size:clamp(34px,4.2vw,58px);line-height:1.35}
+.storyBody{font-size:16.5px;line-height:1.85}
+.storyImg img{object-position:center 15%}
+.branchesSection{padding:52px 48px 60px;gap:44px}
+.branchSearch{margin:18px 0 14px;padding:9px 16px}
+.cityBtn{padding:7px 14px;min-height:38px;font-size:15px}
+.branchRow{padding:13px 2px;min-height:52px}
+.branchRow.on{background:transparent}
+.branchText b{font-size:17px}
+.branchText small{font-size:12.5px}
+.allBranches{font-size:14.5px}
+.branchImgWrap{border-radius:22px}
+.branchImgWrap>img{aspect-ratio:352/422;border-radius:22px}
+.modalCard{border-radius:22px}
+.modalBody{padding:30px}
+.modalBody h3{font-size:clamp(28px,3.4vw,38px);margin:12px 0 8px}
+.modalDesc{font-size:15.5px;line-height:1.75;margin-bottom:18px}
+.sizeOpt{border-radius:12px;padding:10px;min-height:58px}
+.sizeOpt b{font-size:16px}
+.cupLabel{font-size:15px}
+.cupInput{border-radius:10px;padding:11px 14px;min-height:48px}
+.qtyCtl{min-height:46px}
+.modalFav{inset-inline-end:auto;inset-inline-start:14px;width:42px;height:42px}
+@media(max-width:760px){
+.hero{padding:20px 20px 28px}
+.stageWrap{width:min(340px,100%)}
+.slideLabel{bottom:64px}
+.menuSection,.branchesSection{padding-inline:20px}
+.storyText{padding:40px 26px}
+.storyImg img{object-position:center 20%}
+.branchImgWrap>img{aspect-ratio:352/422}
+.modalBody{padding:22px 20px 24px}
+}
 </style>
 </head>
 <body>
@@ -288,10 +358,6 @@ img{user-select:none}
 </div>
 <div class="stageWrap" id="stageWrap">
 <div class="stageCircle" id="stageCircle" role="button" tabindex="0" aria-label="سيجنتشر بارد">
-<span class="decor bean d1"></span><span class="decor bean d2"></span><span class="decor bean d3"></span>
-<span class="decor ice i1"></span><span class="decor ice i2"></span>
-<span class="decor spark s1">✦</span><span class="decor spark s2">✦</span>
-<span class="decor rays"></span>
 <span id="heroSlides"></span>
 <span class="cupSticker" id="heroSticker" hidden></span>
 </div>
@@ -339,11 +405,6 @@ img{user-select:none}
 </div>
 <div class="branchImgWrap">
 <img id="cafeImg" alt="مقهى هاف مليون الخارجي" loading="lazy">
-<span class="signLogo" dir="ltr">½M</span>
-<div class="badgeWrap" aria-hidden="true">
-<svg class="badgeSvg" viewBox="0 0 120 120"><defs><path id="hmBadgeCircle" d="M60,60 m-44,0 a44,44 0 1,1 88,0 a44,44 0 1,1 -88,0" fill="none"/></defs><text class="badgeText"><textPath href="#hmBadgeCircle">RIYADH • SINCE 2018 • HALF MILLION • </textPath></text></svg>
-<span class="badgeCenter" dir="ltr">½M</span>
-</div>
 </div>
 </section>
 <div class="overlay" id="productOverlay" hidden>
@@ -391,32 +452,29 @@ img{user-select:none}
 <div class="toast" id="toast" role="status" hidden><span id="toastText"></span><button type="button" id="toastViewBtn"></button></div>
 <script>
 const IMG={
-signature:'https://d34c7q5wjf4spy.cloudfront.net/6b348f6347e9b589d5a72122/c58484cc5db7466b93bdde20b5274074561c46f716734bdfb98d16df8e4bad34/6b348f6347e9b589d5a72122_pixelcut_background_removal_1798730294868_0.webp',
-pistachioHero:'https://www.hummingbirdhigh.com/wp-content/uploads/2022/03/pistachio-latte_01_IMG_4345.jpg',
-pistachioCard:'https://www.littlesugarsnaps.com/wp-content/uploads/2024/05/pistachio-latte-square.jpg',
-peach:'https://www.themediterraneandish.com/wp-content/uploads/2025/06/Mediterranean-Dish-Peach-Iced-Tea-LEAD-3.jpg',
-flatWhite:'https://images.pexels.com/photos/39472214/pexels-photo-39472214/free-photo-of-flat-white-coffee-with-heart-latte-art.jpeg',
-affogato:'https://www.insidetherustickitchen.com/wp-content/uploads/2018/07/Affogat-step-4-740x1110-inside-the-rustic-kitchen.jpg',
-coffeeCrunch:'https://cdnimg.webstaurantstore.com/images/products/large/851696/2926851.jpg',
-cookies:'https://sallysbakingaddiction.com/wp-content/uploads/2013/05/stack-of-chocolate-chip-cookies-1.jpg',
-brownie:'https://static.vecteezy.com/system/resources/previews/071/124/287/non_2x/stacked-brownie-squares-with-a-cracked-chocolate-top-on-a-wooden-board-photo.jpg',
-croissant:'https://tasteoffrancemag.com/wp-content/uploads/2020/07/75-Chocolate-Croissants-min.jpg',
-caramelBites:'https://www.garnishandglaze.com/wp-content/uploads/2019/12/salted-chocolate-covered-caramels-12.jpg',
-chocBites:'https://www.verybestbaking.com/sites/g/files/jgfbjl326/files/styles/large/public/recipe-thumbnail/99829-2020_06_09T08_19_20_mrs_ImageRecipes_30148lrg.jpg?itok=euVBWdn1',
-lamington:'https://www.thespruceeats.com/thmb/izFpGQ62Wiv6fmIJkXVtNNgAUnk=/1500x0/filters:no_upscale():max_bytes(150000):strip_icc()/SES-lamington-cake-recipe-256086-b7ee6d18303c423db87bf0752419de02.jpg',
-spanish:'https://www.mygingergarlickitchen.com/wp-content/uploads/2024/08/iced-spanish-latte-recipe-1.jpg',
-hotLatte:'https://jollychef.com/cdn/shop/files/jc-box-card-54297333399843-30348372.webp?v=1797502199',
-matcha:'https://cdn.shopify.com/s/files/1/0681/0507/6845/files/iced-matcha-latte-hero.jpg?v=1783222008',
-cheesecake:'https://freshaprilflours.com/wp-content/uploads/2024/06/cheesecake-RECIPE-CARD.jpg',
-storyMan:'https://cf-st.sc-cdn.net/aps/bolt/aHR0cHM6Ly9jZi1zdC5zYy1jZG4ubmV0L2QvZE1oWDFHQjUyMnpHUHpuUDlqTUt3P2JvPUVna3lBUVJJQWxBWllBRSUzRCZ1Yz0yNQ._RS0,640_FMjpeg',
-cafe:'https://images.trvl-media.com/lodging/22000000/21710000/21701900/21701806/872a6602.jpg?impolicy=resizecrop&rw=575&rh=575&ra=fill'};
+signature:'assets/card-signature.webp',
+signatureHero:'assets/hero-signature.webp',
+pistachioHero:'assets/hero-pistachio.webp',
+pistachioCard:'assets/card-pistachio.webp',
+peach:'assets/card-peach.webp',
+peachHero:'assets/hero-peach.webp',
+flatWhite:'assets/card-flatwhite.webp',
+affogato:'assets/card-affogato.webp',
+coffeeCrunch:'assets/card-coffeecrunch.webp',
+cookies:'assets/card-cookies.webp',
+brownie:'assets/card-brownie.webp',
+croissant:'assets/card-croissant.webp',
+caramelBites:'assets/card-caramel.webp',
+chocBites:'assets/card-chocbites.webp',
+lamington:'assets/card-lamington.webp',
+storyMan:'assets/story-man.webp',
+cafe:'assets/branch-cafe.webp'};
 const HERO_SLIDES=[
-{itemId:'signature',label:'سيجنتشر بارد',circle:'#63DEC4',accent:'#3ECDB0',image:IMG.signature,cutout:true},
-{itemId:'pistachio',label:'لاتيه فستق',circle:'#D9EEBC',accent:'#A9D97E',image:IMG.pistachioHero,cutout:false},
-{itemId:'peachTea',label:'آيس تي خوخ',circle:'#FFD9B8',accent:'#FFAD72',image:IMG.peach,cutout:false}];
-const LOGO_POS=[{left:'50%',top:'57%'},{left:'47%',top:'63%'},{left:'44%',top:'58%'}];
+{itemId:'signature',label:'سيجنتشر بارد',circle:'#63DEC4',accent:'#3ECDB0',image:IMG.signatureHero,stickerX:37,stickerY:69},
+{itemId:'pistachio',label:'لاتيه فستق',circle:'#D9EEBC',accent:'#A9D97E',image:IMG.pistachioHero,stickerX:42,stickerY:74},
+{itemId:'peachTea',label:'آيس تي خوخ',circle:'#FFD9B8',accent:'#FFAD72',image:IMG.peachHero,stickerX:40,stickerY:72}];
 const MENU_ITEMS=[
-{id:'signature',name:'سيجنتشر بارد',desc:'إسبريسو وحليب بارد مع حلاوة السيجنتشر، فوق الثلج.',price:14,priceLarge:18,sizeSmall:'12 أونصة',sizeLarge:'16 أونصة',cats:['featured','cold'],bg:'#DDF6EF',image:IMG.signature,cutout:true},
+{id:'signature',name:'سيجنتشر بارد',desc:'إسبريسو وحليب بارد مع حلاوة السيجنتشر، فوق الثلج.',price:14,priceLarge:18,sizeSmall:'12 أونصة',sizeLarge:'16 أونصة',cats:['featured','cold'],bg:'#DDF6EF',image:IMG.signature},
 {id:'flatWhite',name:'فلات وايت',desc:'دبل إسبريسو مع حليب مبخر خفيف ورغوة حريرية.',price:10,priceLarge:13,sizeSmall:'12 أونصة',sizeLarge:'16 أونصة',cats:['featured','hot'],bg:'#ECE9E2',image:IMG.flatWhite},
 {id:'pistachio',name:'لاتيه فستق بارد',desc:'إسبريسو وحليب بارد مع صوص الفستق الحلبي وفستق مجروش.',price:18,priceLarge:22,sizeSmall:'12 أونصة',sizeLarge:'16 أونصة',cats:['featured','cold'],bg:'#E4F3D6',image:IMG.pistachioCard},
 {id:'croissant',name:'كرواسون شوكولاتة',desc:'كرواسون هش بالزبدة محشو شوكولاتة بلجيكية.',price:10,priceLarge:16,sizeSmall:'قطعة واحدة',sizeLarge:'علبة 4 قطع',cats:['featured','bakery'],bg:'#F7E9DB',image:IMG.croissant},
@@ -427,11 +485,8 @@ const MENU_ITEMS=[
 {id:'caramelBites',name:'كراميل بايتس',desc:'مكعبات كراميل مملح مغطاة بالشوكولاتة الداكنة.',price:12,priceLarge:20,sizeSmall:'علبة صغيرة',sizeLarge:'علبة كبيرة',cats:['dessert'],bg:'#F8EBD6',image:IMG.caramelBites},
 {id:'chocBites',name:'تشوكليت بايتس',desc:'عناقيد شوكولاتة بالمكسرات في قضمة واحدة.',price:14,priceLarge:22,sizeSmall:'علبة صغيرة',sizeLarge:'علبة كبيرة',cats:['dessert'],bg:'#ECE4DB',image:IMG.chocBites},
 {id:'lamington',name:'كيك لامينغتون',desc:'كيك إسفنجي مغطى بالشوكولاتة وجوز الهند المبشور.',price:14,priceLarge:22,sizeSmall:'قطعة واحدة',sizeLarge:'علبة 4 قطع',cats:['dessert','bakery'],bg:'#F9EAE3',image:IMG.lamington},
-{id:'peachTea',name:'آيس تي خوخ',desc:'شاي مثلج بالخوخ الطازج والنعناع فوق الثلج.',price:13,priceLarge:17,sizeSmall:'12 أونصة',sizeLarge:'16 أونصة',cats:['cold'],bg:'#FFE7D2',image:IMG.peach},
-{id:'spanish',name:'سبانش لاتيه بارد',desc:'إسبريسو وحليب بارد مع حليب مكثف محلى على طبقات.',price:15,priceLarge:19,sizeSmall:'12 أونصة',sizeLarge:'16 أونصة',cats:['cold'],bg:'#F3E9D8',image:IMG.spanish},
-{id:'matcha',name:'ماتشا بارد',desc:'ماتشا يابانية مخفوقة مع حليب بارد فوق الثلج.',price:16,priceLarge:20,sizeSmall:'12 أونصة',sizeLarge:'16 أونصة',cats:['cold'],bg:'#E2F2DC',image:IMG.matcha},
-{id:'hotLatte',name:'لاتيه حار',desc:'إسبريسو وحليب مبخر مع رغوة خفيفة في كوب ورقي.',price:11,priceLarge:14,sizeSmall:'12 أونصة',sizeLarge:'16 أونصة',cats:['hot'],bg:'#F0E9DF',image:IMG.hotLatte},
-{id:'cheesecake',name:'تشيز كيك قهوة',desc:'تشيز كيك كريمي بنكهة القهوة وصوص كراميل.',price:16,priceLarge:48,sizeSmall:'شريحة',sizeLarge:'قالب صغير',cats:['bakery','dessert'],bg:'#F6ECE2',image:IMG.cheesecake}];
+{id:'peachTea',name:'آيس تي خوخ',desc:'شاي مثلج بالخوخ الطازج والنعناع فوق الثلج.',price:13,priceLarge:17,sizeSmall:'12 أونصة',sizeLarge:'16 أونصة',cats:['featured','cold'],bg:'#FFE7D2',image:IMG.peach},
+];
 const BRANCHES=[
 {id:'r1',name:'التحلية',city:'الرياض'},{id:'r2',name:'التعاون الدائري الشمالي',city:'الرياض'},
 {id:'r3',name:'الدائري الغربي',city:'الرياض'},{id:'r4',name:'العليا',city:'الرياض'},
@@ -507,7 +562,7 @@ function touchSlide(){slidePauseUntil=Date.now()+8000}
 function setSlide(i){
 slideIdx=(i+HERO_SLIDES.length)%HERO_SLIDES.length;
 const s=HERO_SLIDES[slideIdx];
-$('stageCircle').style.background=s.circle;
+$('stageCircle').style.background='transparent';
 $('stageCircle').setAttribute('aria-label',s.label);
 document.documentElement.style.setProperty('--accent',s.accent);
 document.querySelectorAll('.heroSlide').forEach((el,k)=>el.classList.toggle('on',k===slideIdx));
@@ -516,6 +571,7 @@ const label=$('slideLabelText');
 label.textContent=s.label;
 label.classList.remove('slideLabelText');void label.offsetWidth;label.classList.add('slideLabelText');
 const sticker=$('heroSticker');
+sticker.style.left=s.stickerX+'%';sticker.style.top=s.stickerY+'%';
 if(cupName&&cupItemId===s.itemId){sticker.textContent=cupName;sticker.hidden=false}else sticker.hidden=true;
 }
 setInterval(()=>{
@@ -526,8 +582,7 @@ setSlide(slideIdx+1);
 function renderSlides(){
 $('heroSlides').innerHTML=HERO_SLIDES.map((s,i)=>`
 <span class="heroSlide${i===0?' on':''}" aria-hidden="${i!==0}">
-<img class="${s.cutout?'heroImg cutout':'heroImg photo'}" src="${s.image}" alt="${i===0?s.label:''}">
-<span class="cupLogo" dir="ltr" style="left:${LOGO_POS[i].left};top:${LOGO_POS[i].top}">½M</span>
+<img class="heroCrop" src="${s.image}" alt="${i===0?s.label:''}">
 </span>`).join('');
 $('thumbs').innerHTML=HERO_SLIDES.map((s,i)=>`<button type="button" class="thumb${i===0?' on':''}" data-slide="${i}" aria-label="${s.label}"><img src="${s.image}" alt=""></button>`).join('');
 document.querySelectorAll('.thumb').forEach(b=>b.addEventListener('click',()=>{touchSlide();setSlide(+b.dataset.slide)}));
@@ -709,7 +764,7 @@ if(name){cupName=name;cupItemId=selected.id}
 persist();renderCart();setSlide(slideIdx);
 closeProduct(()=>setTimeout(showToast,prefersReduced()?0:230));
 }
-const FILM_IMAGES=[IMG.storyMan,IMG.cafe,IMG.signature];
+const FILM_IMAGES=[IMG.storyMan,IMG.cafe,IMG.signatureHero];
 let filmIdx=0,filmTimer=null;
 function renderFilm(){
 $('filmStage').innerHTML=FILM_IMAGES.map((src,i)=>`<img src="${src}" alt="${i===filmIdx?'فيلم هاف مليون':''}" aria-hidden="${i!==filmIdx}" class="${i===filmIdx?'on':''}">`).join('');
