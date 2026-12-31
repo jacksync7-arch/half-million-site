@@ -1,0 +1,821 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>هاف مليون | نصّك الثاني دايم معك</title>
+<meta name="description" content="موقع هاف مليون — نصّك الثاني دايم معك. منيو، حكايتنا، وفروعنا.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800;900&display=swap" rel="stylesheet">
+<style>
+:root{--cream:#FAF6EF;--mint:#6FE3C6;--mint-deep:#3ECDB0;--ink:#141414;--muted:#6E675D;--line:#E7DFD2;--accent:#3ECDB0}
+*{box-sizing:border-box}
+html{scroll-behavior:auto}
+body{margin:0;background:var(--cream);color:var(--ink);font-family:'Cairo','Selecta',-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,'Noto Sans Arabic',sans-serif;overflow-x:clip}
+button{font:inherit;color:inherit;background:none;border:none;cursor:pointer;padding:0}
+button:focus-visible,input:focus-visible,[tabindex]:focus-visible{outline:3px solid var(--ink);outline-offset:2px}
+.ic{width:22px;height:22px;flex:none}
+img{user-select:none}
+.hmHeader{position:sticky;top:0;z-index:40;background:rgba(250,246,239,.94);backdrop-filter:blur(10px);display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap;padding:12px 28px;border-bottom:1px solid transparent}
+.logoBtn{direction:ltr;font-size:34px;font-weight:900;letter-spacing:-1.5px;line-height:1;min-height:44px}
+.mainNav{display:flex;gap:26px;align-items:center;overflow-x:auto;scrollbar-width:none;margin-inline-end:auto}
+.mainNav::-webkit-scrollbar{display:none}
+.navBtn{position:relative;font-weight:700;font-size:16px;min-height:44px;padding:4px 2px;white-space:nowrap;transition:color .25s ease}
+.navBtn.on::after{content:'';position:absolute;left:2px;right:2px;bottom:4px;height:5px;border-radius:99px;background:var(--mint);animation:hmNavIn .3s ease both}
+@keyframes hmNavIn{from{transform:scaleX(.4);opacity:.4}to{transform:scaleX(1);opacity:1}}
+.headerSide{display:flex;align-items:center;gap:18px}
+.langBtn{display:flex;align-items:center;gap:7px;font-weight:800;min-height:44px;padding:0 6px}
+.langBtn .ic{width:19px;height:19px}.langBtn span{font-size:14px}
+.cartBtn{display:flex;align-items:center;gap:8px;border:1.8px solid var(--ink);border-radius:99px;padding:7px 16px;font-weight:900;min-height:44px;transition:background .2s ease,color .2s ease}
+.cartBtn .ic{width:19px;height:19px}
+.cartBtn.hasItems{background:var(--ink);color:#fff}
+.hero{display:grid;grid-template-columns:1.05fr .95fr;align-items:center;gap:28px;padding:26px 48px 34px;max-width:1440px;margin:0 auto;scroll-margin-top:96px}
+.heroText h1{font-size:clamp(46px,6.4vw,88px);line-height:1.12;font-weight:900;letter-spacing:-.5px;margin:0}
+.scribbleWrap{position:relative;display:inline-block;padding-bottom:10px}
+.scribble{position:absolute;left:0;right:0;bottom:-4px;width:100%;height:16px}
+.scribble path{transition:stroke .6s ease;stroke:var(--accent)}
+.heroCtas{display:flex;align-items:center;gap:26px;margin-top:34px;flex-wrap:wrap}
+.btnBlack{display:inline-flex;align-items:center;justify-content:center;gap:10px;background:var(--ink);color:#fff;border-radius:99px;padding:13px 26px;font-weight:800;font-size:16px;min-height:50px;transition:transform .15s ease,background .25s ease}
+.btnBlack:active{transform:scale(.97)}
+.btnBlack .ic{width:19px;height:19px}
+.btnGhost{display:inline-flex;align-items:center;gap:12px;font-weight:800;font-size:16px;min-height:50px}
+.playCircle{width:46px;height:46px;border:1.8px solid var(--ink);border-radius:50%;display:grid;place-items:center}
+.playCircle .ic{width:18px;height:18px;margin-inline-start:2px}
+.stageWrap{position:relative;display:flex;flex-direction:column;align-items:center}
+.stageCircle{position:relative;width:min(470px,88vw);aspect-ratio:1;border-radius:50%;display:grid;place-items:center;cursor:pointer;transition:background-color .6s ease;background:#63DEC4}
+.heroSlide{position:absolute;inset:0;display:grid;place-items:center;opacity:0;transform:scale(.975) translateY(10px);transition:opacity .55s ease,transform .55s ease;pointer-events:none}
+.heroSlide.on{opacity:1;transform:none}
+.heroImg.cutout{width:72%;height:94%;object-fit:contain;filter:drop-shadow(0 22px 22px rgba(90,50,10,.28))}
+.heroImg.photo{width:100%;height:100%;object-fit:cover;border-radius:50%}
+.cupLogo{direction:ltr;position:absolute;transform:translate(-50%,-50%) rotate(-2deg);font-weight:900;font-size:clamp(30px,4.4vw,52px);letter-spacing:-1px;color:#141414;pointer-events:none;transition:left .55s ease,top .55s ease,opacity .4s ease}
+.cupSticker{position:absolute;left:50%;top:74%;transform:translate(-50%,-50%) rotate(-4deg);background:#fff;color:#141414;font-weight:900;font-size:clamp(17px,2.4vw,26px);padding:3px 12px 5px;border-radius:3px;box-shadow:0 4px 10px rgba(0,0,0,.18);pointer-events:none;max-width:70%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;z-index:3;animation:hmStickerIn .35s ease both}
+@keyframes hmStickerIn{from{opacity:0;transform:translate(-50%,-50%) rotate(-4deg) scale(.85)}to{opacity:1;transform:translate(-50%,-50%) rotate(-4deg)}}
+.decor{position:absolute;pointer-events:none;z-index:2}
+.bean{width:17px;height:25px;background:#6B3F22;border-radius:50%}
+.bean.d1{left:76%;top:9%;transform:rotate(38deg)}
+.bean.d2{left:16%;top:42%;transform:rotate(-24deg);width:14px;height:20px}
+.bean.d3{left:70%;top:78%;transform:rotate(62deg);width:15px;height:22px}
+.ice{width:27px;height:27px;background:rgba(255,255,255,.62);border:2px solid rgba(255,255,255,.9);border-radius:8px}
+.ice.i1{left:8%;top:30%;transform:rotate(18deg)}
+.ice.i2{left:66%;top:47%;transform:rotate(-14deg);width:20px;height:20px}
+.spark{color:#141414;font-size:22px;line-height:1}
+.spark.s1{left:80%;top:58%;font-size:18px}
+.spark.s2{left:62%;top:90%;font-size:15px}
+.rays{left:9%;top:13%;width:27px;height:20px;background:repeating-linear-gradient(-55deg,#141414 0 5px,transparent 5px 13px);transform:rotate(16deg)}
+.slideLabel{position:absolute;left:1%;bottom:62px;display:flex;flex-direction:column;align-items:flex-start;font-weight:800;font-size:17px;transform:rotate(-4deg);z-index:4}
+.curlyArrow{width:30px;height:26px;margin-inline-start:8px}
+.slideLabelText{display:inline-block;animation:hmFadeUp .45s ease both}
+.carouselCtl{display:flex;align-items:center;gap:14px;margin-top:22px}
+.roundCtl{width:44px;height:44px;display:grid;place-items:center;font-size:30px;line-height:1;font-weight:700;border-radius:50%;transition:transform .2s ease,background .2s ease}
+.roundCtl:active{transform:scale(.9);background:rgba(20,20,20,.06)}
+.thumbs{display:flex;gap:12px}
+.thumb{width:46px;height:46px;border-radius:50%;overflow:hidden;border:2px solid transparent;padding:2px;transition:transform .25s ease,border-color .25s ease}
+.thumb:active{transform:scale(.92)}
+.thumb img{width:100%;height:100%;object-fit:cover;border-radius:50%;display:block}
+.thumb.on{border-color:var(--ink)}
+.marquee{background:var(--mint);overflow:hidden;padding:12px 0}
+.marqueeTrack{display:flex;width:max-content;animation:hmMarquee 22s linear infinite}
+.mqGroup{display:flex;align-items:center;gap:22px;padding-inline-end:22px;font-weight:900;font-size:19px;white-space:nowrap}
+.mqStar{font-size:22px}
+.mqBean{width:15px;height:22px;border:2px solid var(--ink);border-radius:50%;display:inline-block;transform:rotate(35deg);flex:none}
+.mqBean.light{border-color:var(--mint);width:11px;height:16px}
+.mqCup .ic{width:20px;height:20px}
+@keyframes hmMarquee{to{transform:translateX(-25%)}}
+.menuSection,.branchesSection{max-width:1440px;margin:0 auto;padding:54px 48px 20px;scroll-margin-top:96px}
+.sectionHead{display:flex;align-items:flex-start;justify-content:space-between;gap:16px}
+.sectionHead h2,.branchContent h2{font-size:clamp(38px,5vw,62px);font-weight:900;margin:0;line-height:1.1}
+.headTools{display:flex;gap:10px;padding-top:10px}
+.toolBtn{width:46px;height:46px;border-radius:50%;border:1.6px solid var(--line);background:#fffdf8;display:grid;place-items:center;transition:transform .2s ease,background .25s ease,color .25s ease}
+.toolBtn.on{background:var(--ink);color:#fff;border-color:var(--ink)}
+.toolBtn .ic{width:20px;height:20px}
+.tabsRow{display:flex;gap:10px;justify-content:center;margin:8px 0 26px;overflow-x:auto;padding:6px 2px 10px;scrollbar-width:none}
+.tabsRow::-webkit-scrollbar{display:none}
+.tabBtn{flex:none;padding:9px 20px;border-radius:99px;font-weight:800;font-size:16px;min-height:44px;transition:background .25s ease,color .25s ease,transform .15s ease}
+.tabBtn.on{background:var(--ink);color:#fff}
+.tabBtn:active{transform:scale(.96)}
+.searchBox{display:flex;align-items:center;gap:10px;background:#F1EBDF;border-radius:99px;padding:10px 18px;margin:0 auto 26px;max-width:560px;animation:hmFadeUp .3s ease both}
+.searchBox input{flex:1;min-width:0;border:none;background:transparent;font:inherit;font-size:16px;min-height:32px;outline:none;color:inherit}
+.searchBox .ic{width:20px;height:20px;flex:none}
+@keyframes hmFadeUp{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
+.menuGrid{display:grid;grid-template-columns:repeat(4,1fr);gap:34px 26px}
+.menuGrid .menuCard{animation:hmFadeUp .45s ease both;min-width:0}
+.menuGrid .menuCard:nth-child(2){animation-delay:.05s}.menuGrid .menuCard:nth-child(3){animation-delay:.1s}
+.menuGrid .menuCard:nth-child(4){animation-delay:.15s}.menuGrid .menuCard:nth-child(5){animation-delay:.2s}
+.menuGrid .menuCard:nth-child(6){animation-delay:.25s}.menuGrid .menuCard:nth-child(7){animation-delay:.3s}
+.menuGrid .menuCard:nth-child(8){animation-delay:.35s}
+.cardMedia{position:relative;border-radius:20px;overflow:hidden;aspect-ratio:4/3.4;cursor:pointer}
+.cardMedia>img{width:100%;height:100%;object-fit:cover;display:block;transition:transform .5s ease}
+.cardMedia:hover>img{transform:scale(1.03)}
+.cardMedia>img.cutoutImg{object-fit:contain;padding:10px}
+.favBtn{position:absolute;top:12px;inset-inline-end:12px;width:40px;height:40px;border-radius:50%;background:rgba(255,255,255,.85);display:grid;place-items:center;color:var(--ink);transition:transform .2s ease,background .25s ease}
+.favBtn .ic{width:19px;height:19px}
+.cardBody{display:flex;align-items:flex-end;justify-content:space-between;gap:12px;padding-top:14px}
+.cardText h3{margin:0;font-size:21px;font-weight:900}
+.priceLine{margin:4px 0 0;font-weight:800;font-size:15px;display:flex;gap:3px;align-items:baseline}
+.rial{font-size:12px;font-weight:800}
+.plusBtn{width:46px;height:46px;border-radius:50%;border:1.8px solid var(--ink);display:grid;place-items:center;flex:none;transition:transform .2s ease,background .25s ease,color .25s ease}
+.plusBtn:active{background:var(--ink);color:#fff;transform:scale(.92)}
+.priceNote{text-align:center;color:var(--muted);font-size:14px;margin:30px 0 0}
+.emptyState{text-align:center;padding:36px 16px;color:var(--muted);font-weight:700}
+.btnSmall{margin-top:12px;border:1.8px solid var(--ink);border-radius:99px;padding:9px 20px;font-weight:800;min-height:44px}
+.fadeSwap{animation:hmFadeUp .35s ease both}
+.storySection{display:grid;grid-template-columns:1fr 1fr;margin-top:56px;scroll-margin-top:96px}
+.storyText{background:#161613;color:#fff;padding:64px 54px;display:flex;flex-direction:column;justify-content:center}
+.storyKicker{display:flex;align-items:center;gap:14px;color:var(--mint);font-weight:800;letter-spacing:2px;font-size:14px;margin:0 0 22px}
+.storyText h2{font-size:clamp(36px,4.6vw,64px);line-height:1.25;font-weight:900;margin:0 0 22px}
+.storyBody{color:#D8D2C6;font-size:18px;line-height:1.9;margin:0 0 30px;max-width:520px}
+.filmBtn{display:flex;align-items:center;gap:16px;color:#fff;font-weight:800;font-size:17px;min-height:52px;align-self:flex-start}
+.playMint{width:52px;height:52px;border-radius:50%;background:var(--mint);color:var(--ink);display:grid;place-items:center;flex:none}
+.playMint .ic{width:20px;height:20px;margin-inline-start:2px}
+.storyImg{min-height:480px;position:relative;overflow:hidden}
+.storyImg img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block}
+.branchesSection{display:grid;grid-template-columns:1fr .92fr;gap:54px;align-items:start;padding-top:66px;padding-bottom:70px}
+.branchSearch{margin:24px 0 18px;max-width:none;justify-content:space-between;animation:none}
+.branchSearch input{text-align:start}
+.cityRow{display:flex;gap:9px;overflow-x:auto;padding:4px 2px 14px;scrollbar-width:none}
+.cityRow::-webkit-scrollbar{display:none}
+.cityBtn{flex:none;padding:8px 18px;border-radius:99px;font-weight:800;min-height:42px;font-size:15px;transition:background .25s ease,color .25s ease,transform .15s ease}
+.cityBtn.on{background:var(--ink);color:#fff}
+.cityBtn:active{transform:scale(.96)}
+.branchRow{width:100%;display:flex;align-items:center;gap:14px;padding:17px 8px;border-bottom:1px solid var(--line);text-align:start;min-height:58px;border-radius:10px}
+.branchRow.on{background:#F3EDE0}
+.branchList.fadeSwap .branchRow{animation:hmFadeUp .35s ease both}
+.branchList.fadeSwap .branchRow:nth-child(2){animation-delay:.05s}
+.branchList.fadeSwap .branchRow:nth-child(3){animation-delay:.1s}
+.branchList.fadeSwap .branchRow:nth-child(4){animation-delay:.15s}
+.pinWrap{width:26px;height:26px;display:grid;place-items:center;flex:none}
+.pinWrap .ic{width:21px;height:21px}
+.branchText{display:flex;flex-direction:column;gap:2px;flex:1;min-width:0}
+.branchText b{font-size:18px;font-weight:900}
+.branchText small{color:var(--muted);font-size:13.5px;font-weight:700}
+.branchArrow{font-size:28px;font-weight:700;color:var(--muted);flex:none}
+.allBranches{margin-top:20px;font-weight:800;text-decoration:underline;text-underline-offset:5px;min-height:44px;font-size:15.5px}
+.branchImgWrap{position:relative;border-radius:26px}
+.branchImgWrap>img{width:100%;aspect-ratio:4/4.6;object-fit:cover;border-radius:26px;display:block}
+.signLogo{direction:ltr;position:absolute;top:22%;left:12%;color:#fff;font-size:clamp(34px,4vw,58px);font-weight:900;text-shadow:0 3px 14px rgba(0,0,0,.35);letter-spacing:-1px}
+.badgeWrap{position:absolute;top:16px;left:-26px;width:118px;height:118px;border-radius:50%;background:var(--mint);display:grid;place-items:center;box-shadow:0 10px 26px rgba(20,20,20,.18)}
+.badgeSvg{position:absolute;inset:4px;animation:hmSpin 16s linear infinite}
+.badgeText{font-size:10.5px;font-weight:800;letter-spacing:2.4px;fill:var(--ink);font-family:'Cairo',Arial,sans-serif}
+.badgeCenter{direction:ltr;font-weight:900;font-size:27px;letter-spacing:-1px}
+@keyframes hmSpin{to{transform:rotate(360deg)}}
+.overlay{position:fixed;inset:0;z-index:100;background:rgba(24,20,14,.55);backdrop-filter:blur(3px);display:flex;align-items:center;justify-content:center;padding:16px;animation:hmFadeIn .24s ease both}
+.overlay.leaving{animation:hmFadeOut .22s ease both}
+.modalCard,.filmCard{animation:hmPopIn .3s cubic-bezier(.22,1,.36,1) both}
+.overlay.leaving .modalCard,.overlay.leaving .filmCard{animation:hmPopOut .22s ease both}
+@keyframes hmFadeIn{from{opacity:0}}
+@keyframes hmFadeOut{to{opacity:0}}
+@keyframes hmPopIn{from{opacity:0;transform:translateY(14px) scale(.97)}to{opacity:1;transform:none}}
+@keyframes hmPopOut{to{opacity:0;transform:translateY(10px) scale(.98)}}
+.modalCard{background:#FFFDF8;border-radius:26px;width:min(880px,100%);max-height:calc(100dvh - 32px);overflow:hidden;display:grid;grid-template-columns:1fr 1fr;box-shadow:0 30px 80px rgba(0,0,0,.35)}
+.modalImg{position:relative;min-height:430px;overflow:hidden}
+.modalImgCut{width:100%;height:100%;object-fit:contain;padding:26px;display:block}
+.modalImgPhoto{width:100%;height:100%;object-fit:cover;display:block;position:absolute;inset:0}
+.modalSticker{position:absolute;left:50%;top:70%;transform:translate(-50%,-50%) rotate(-4deg);background:#fff;color:var(--ink);font-weight:900;font-size:clamp(19px,3vw,29px);padding:4px 14px 6px;border-radius:3px;box-shadow:0 6px 16px rgba(0,0,0,.2);max-width:72%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;z-index:2;animation:hmStickerIn .3s ease both}
+.modalFav{position:absolute;top:16px;inset-inline-end:16px;width:46px;height:46px;border-radius:50%;background:rgba(255,255,255,.9);display:grid;place-items:center;z-index:3;transition:transform .2s ease}
+.modalFav:active{transform:scale(.92)}
+.modalBody{position:relative;padding:34px 30px 28px;overflow-y:auto}
+.closeBtn{position:absolute;top:14px;inset-inline-end:14px;width:44px;height:44px;display:grid;place-items:center;border-radius:50%;z-index:4}
+.closeBtn.static{position:static}
+.closeBtn.onDark{color:#fff;background:rgba(0,0,0,.45);z-index:3}
+.modalBody h3{font-size:clamp(30px,4vw,42px);font-weight:900;margin:16px 0 10px;line-height:1.2}
+.modalDesc{color:#4A443B;font-size:16.5px;line-height:1.8;margin:0 0 22px}
+.sizeRow{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-bottom:20px}
+.sizeOpt{border:1.8px solid #DAD2C2;border-radius:14px;padding:12px 10px;display:flex;flex-direction:column;gap:4px;align-items:center;min-height:64px;justify-content:center;background:#fff;transition:background .25s ease,border-color .25s ease,transform .15s ease}
+.sizeOpt:active{transform:scale(.97)}
+.sizeOpt b{font-size:17px;font-weight:900}
+.sizeOpt small{color:var(--muted);font-weight:800}
+.sizeOpt.on{background:var(--mint);border-color:var(--mint)}
+.cupLabel{display:block;font-weight:900;font-size:16px;margin-bottom:9px}
+.cupLabel span{color:var(--muted);font-weight:700;font-size:13px}
+.cupInput{width:100%;border:1.8px solid #DAD2C2;border-radius:12px;padding:12px 14px;font:inherit;font-size:16px;min-height:52px;background:#fff;color:var(--ink);margin-bottom:22px;transition:border-color .25s ease,box-shadow .25s ease}
+.cupInput:focus{border-color:var(--mint-deep);outline:3px solid rgba(62,205,176,.35)}
+.modalActions{display:flex;align-items:center;gap:16px}
+.qtyCtl{display:flex;align-items:center;gap:6px;border:1.7px solid #DAD2C2;border-radius:99px;padding:5px 8px;min-height:50px;flex:none;background:#fff}
+.qtyCtl button{width:38px;height:38px;display:grid;place-items:center}
+.qtyCtl button .ic{width:18px;height:18px}
+.qtyCtl span{min-width:22px;text-align:center;font-weight:900;font-variant-numeric:tabular-nums}
+.qtyCtl.small{min-height:44px;padding:3px 6px}
+.qtyCtl.small button{width:32px;height:32px}
+.addBtn{flex:1}
+.addSep{width:1px;height:22px;background:rgba(255,255,255,.45)}
+.drawer{background:#FFFDF8;width:min(440px,100%);height:100%;max-height:100%;overflow-y:auto;border-radius:24px 0 0 24px;padding:22px 22px 26px;display:flex;flex-direction:column;align-self:stretch;animation:hmSlideIn .3s cubic-bezier(.22,1,.36,1) both;box-shadow:0 30px 80px rgba(0,0,0,.3)}
+[dir='ltr'] .drawer{border-radius:0 24px 24px 0}
+@keyframes hmSlideIn{from{transform:translateX(-24px);opacity:.4}to{transform:none;opacity:1}}
+.overlay.leaving .drawer{animation:hmSlideOut .22s ease both}
+@keyframes hmSlideOut{to{transform:translateX(-24px);opacity:0}}
+.drawerHead{display:flex;align-items:center;justify-content:space-between;margin-bottom:16px}
+.drawerHead h3{font-size:30px;font-weight:900;margin:0}
+.drawerList{display:flex;flex-direction:column;gap:16px;flex:1}
+.drawerItem{display:flex;gap:12px;align-items:center;background:#FAF5EC;border-radius:18px;padding:12px}
+.drawerItem>img{width:64px;height:64px;border-radius:14px;object-fit:cover;flex:none}
+.drawerItemText{flex:1;min-width:0;display:flex;flex-direction:column;gap:2px}
+.drawerItemText b{font-size:17px;font-weight:900}
+.drawerItemText small{color:var(--muted);font-weight:700}
+.drawerItemCtl{display:flex;flex-direction:column;align-items:center;gap:8px}
+.trashBtn{width:40px;height:40px;display:grid;place-items:center;color:#8A2F23}
+.trashBtn .ic{width:19px;height:19px}
+.drawerFoot{border-top:1.6px solid var(--line);padding-top:18px;margin-top:20px}
+.totalRow{display:flex;justify-content:space-between;align-items:center;font-size:20px;font-weight:900;margin-bottom:8px}
+.drawerNote{color:var(--muted);font-size:13.5px;line-height:1.7;margin:0 0 16px}
+.fullBtn{width:100%}
+.filmCard{position:relative;width:min(760px,100%);border-radius:24px;overflow:hidden;background:#161613;box-shadow:0 30px 80px rgba(0,0,0,.45)}
+.filmStage{position:relative;aspect-ratio:16/9;overflow:hidden}
+.filmStage>img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;transition:opacity .7s ease}
+.filmStage>img.on{opacity:1}
+.filmMeta{display:flex;justify-content:space-between;align-items:center;color:#fff;padding:16px 20px 6px;font-size:17px;font-weight:900}
+.filmBar{height:5px;background:rgba(255,255,255,.25);margin:12px 20px 20px;border-radius:99px;overflow:hidden}
+.filmBar span{display:block;height:100%;width:0;background:var(--mint);border-radius:99px;animation:hmFilmBar 8.4s linear infinite}
+@keyframes hmFilmBar{to{width:100%}}
+.toast{position:fixed;bottom:20px;left:50%;transform:translateX(-50%);z-index:120;background:var(--ink);color:#fff;border-radius:99px;padding:12px 22px;display:flex;align-items:center;gap:16px;font-weight:800;font-size:15px;box-shadow:0 16px 40px rgba(0,0,0,.35);max-width:calc(100vw - 32px);animation:hmToastIn .3s cubic-bezier(.22,1,.36,1) both}
+.toast.leaving{animation:hmToastOut .2s ease both}
+@keyframes hmToastIn{from{opacity:0;transform:translate(-50%,14px)}to{opacity:1;transform:translate(-50%,0)}}
+@keyframes hmToastOut{to{opacity:0;transform:translate(-50%,10px)}}
+.toast button{color:var(--mint);font-weight:900;text-decoration:underline;text-underline-offset:4px;min-height:40px}
+.reveal{opacity:0;transform:translateY(18px);transition:opacity .65s ease,transform .65s ease}
+.reveal.revealed{opacity:1;transform:none}
+[hidden]{display:none!important}
+@media(max-width:1024px){.menuGrid{grid-template-columns:repeat(3,1fr)}.hero{padding-inline:28px}.menuSection,.branchesSection{padding-inline:28px}}
+@media(max-width:760px){
+.hmHeader{padding-inline:16px;gap:6px 12px}.logoBtn{font-size:26px}
+.mainNav{order:3;flex-basis:100%;gap:8px;margin-inline-end:0}
+.navBtn{flex:1 1 0;padding:10px 2px;font-size:15px;text-align:center}
+.hero{grid-template-columns:1fr;padding:20px 20px 28px;gap:18px;scroll-margin-top:118px}
+.menuSection,.branchesSection,.storySection{scroll-margin-top:118px}
+.heroText h1{font-size:clamp(40px,11vw,58px)}.heroCtas{margin-top:22px;gap:16px}
+.slideLabel{bottom:58px;left:0;font-size:15px}
+.menuSection,.branchesSection{padding:40px 20px 16px}
+.menuGrid{grid-template-columns:repeat(2,1fr);gap:26px 16px}.cardText h3{font-size:18px}
+.storySection{grid-template-columns:1fr;margin-top:42px}.storyText{padding:40px 26px}.storyImg{min-height:320px}
+.branchesSection{grid-template-columns:1fr;gap:30px;padding-top:46px}
+.branchImgWrap>img{aspect-ratio:4/3}.badgeWrap{left:10px;width:96px;height:96px}
+.modalCard{grid-template-columns:1fr;overflow-y:auto}.modalImg{min-height:230px;height:230px;flex:none}
+.modalBody{padding:22px 20px 24px;overflow:visible}.tabsRow{justify-content:flex-start}
+.drawer{border-radius:20px;align-self:center;max-height:calc(100dvh - 32px);height:auto}
+[dir='ltr'] .drawer{border-radius:20px}.reveal{transform:translateY(12px)}}
+@media(prefers-reduced-motion:reduce){
+.marqueeTrack,.badgeSvg{animation:none}
+.filmBar span{animation:none;width:100%}
+.drawer,.overlay,.modalCard,.filmCard,.toast,.searchBox,.menuGrid .menuCard,.fadeSwap,.branchList.fadeSwap .branchRow,.slideLabelText,.cupSticker,.modalSticker,.navBtn.on::after{animation:none!important}
+.heroSlide,.filmStage>img,.stageCircle,.cupLogo,.scribble path,.reveal,.tabBtn,.cityBtn,.plusBtn,.toolBtn,.favBtn,.modalFav,.thumb,.roundCtl,.cardMedia>img{transition:none!important}
+.reveal{opacity:1;transform:none}
+*,*::before,*::after{transition-duration:.01ms!important;animation-duration:.01ms!important;animation-iteration-count:1!important}}
+</style>
+</head>
+<body>
+<header class="hmHeader" id="hmHeader">
+<button type="button" class="logoBtn" id="logoBtn" aria-label="هاف مليون" dir="ltr">½M</button>
+<nav class="mainNav" aria-label="التنقل الرئيسي">
+<button type="button" class="navBtn on" data-nav="home" data-target="hm-home"><span data-ar="الرئيسية" data-en="Home">الرئيسية</span></button>
+<button type="button" class="navBtn" data-nav="menu" data-target="hm-menu"><span data-ar="المنيو" data-en="Menu">المنيو</span></button>
+<button type="button" class="navBtn" data-nav="story" data-target="hm-story"><span data-ar="حكايتنا" data-en="Our Story">حكايتنا</span></button>
+<button type="button" class="navBtn" data-nav="branches" data-target="hm-branches"><span data-ar="الفروع" data-en="Branches">الفروع</span></button>
+</nav>
+<div class="headerSide">
+<button type="button" class="langBtn" id="langBtn" aria-label="Switch language"></button>
+<button type="button" class="cartBtn" id="cartBtn" aria-label="سلة الطلب"></button>
+</div>
+</header>
+<section id="hm-home" class="hero">
+<div class="heroText">
+<h1>
+<span id="h1ar">نصّك الثاني <br>دايم <span class="scribbleWrap">معك<svg class="scribble" viewBox="0 0 220 24" preserveAspectRatio="none" aria-hidden="true"><path d="M4 14 C60 4 150 4 216 12" stroke-width="7" fill="none" stroke-linecap="round"/><path d="M12 20 C70 12 150 12 198 18" stroke-width="4" fill="none" stroke-linecap="round" opacity=".65"/></svg></span></span>
+<span id="h1en" hidden dir="ltr">Your Second Half <br>is always <span class="scribbleWrap">with you<svg class="scribble" viewBox="0 0 220 24" preserveAspectRatio="none" aria-hidden="true"><path d="M4 14 C60 4 150 4 216 12" stroke-width="7" fill="none" stroke-linecap="round"/><path d="M12 20 C70 12 150 12 198 18" stroke-width="4" fill="none" stroke-linecap="round" opacity=".65"/></svg></span></span>
+</h1>
+<div class="heroCtas">
+<button type="button" class="btnBlack" id="browseMenuBtn"></button>
+<button type="button" class="btnGhost" id="watchFilmBtn1"><span class="playCircle" id="playCircle1"></span><span data-ar="شوف الفيلم" data-en="Watch Film">شوف الفيلم</span></button>
+</div>
+</div>
+<div class="stageWrap" id="stageWrap">
+<div class="stageCircle" id="stageCircle" role="button" tabindex="0" aria-label="سيجنتشر بارد">
+<span class="decor bean d1"></span><span class="decor bean d2"></span><span class="decor bean d3"></span>
+<span class="decor ice i1"></span><span class="decor ice i2"></span>
+<span class="decor spark s1">✦</span><span class="decor spark s2">✦</span>
+<span class="decor rays"></span>
+<span id="heroSlides"></span>
+<span class="cupSticker" id="heroSticker" hidden></span>
+</div>
+<div class="slideLabel" aria-live="polite">
+<svg class="curlyArrow" viewBox="0 0 40 34" aria-hidden="true"><path d="M34 4 C18 4 8 12 10 24 M10 24 l-5-2 M10 24 l1 6" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>
+<span class="slideLabelText" id="slideLabelText">سيجنتشر بارد</span>
+</div>
+<div class="carouselCtl">
+<button type="button" class="roundCtl" id="slidePrev" aria-label="الشريحة السابقة">›</button>
+<div class="thumbs" id="thumbs"></div>
+<button type="button" class="roundCtl" id="slideNext" aria-label="الشريحة التالية">‹</button>
+</div>
+</div>
+</section>
+<div class="marquee" dir="ltr" aria-hidden="true"><div class="marqueeTrack" id="marqueeTrack"></div></div>
+<section id="hm-menu" class="menuSection reveal">
+<div class="sectionHead">
+<h2 data-ar="المنيو" data-en="Menu">المنيو</h2>
+<div class="headTools">
+<button type="button" class="toolBtn" id="favFilterBtn" aria-label="المفضلة" aria-pressed="false"></button>
+<button type="button" class="toolBtn" id="menuSearchBtn" aria-label="بحث في المنيو" aria-expanded="false"></button>
+</div>
+</div>
+<div class="tabsRow" id="tabsRow"></div>
+<div id="menuSearchWrap" hidden><div class="searchBox"><span id="menuSearchIcon"></span><input type="search" id="menuQuery" aria-label="بحث في المنيو"></div></div>
+<div id="menuContent"></div>
+<p class="priceNote" data-ar="الأسعار تقريبية وقد تختلف حسب الفرع." data-en="Prices are approximate and may vary by branch.">الأسعار تقريبية وقد تختلف حسب الفرع.</p>
+</section>
+<section id="hm-story" class="storySection reveal">
+<div class="storyText">
+<p class="storyKicker" dir="ltr"><span>RIYADH</span><span class="mqBean light"></span><span>2018</span></p>
+<h2 data-ar="من شارع التحلية في الرياض." data-en="From Tahlia Street in Riyadh.">من شارع التحلية في الرياض.</h2>
+<p class="storyBody" data-ar="عام 2018 صديقين فتحوا أول فرع بنص مليون ريال. ومن هالمبلغ جا الاسم، واليوم تلقانا في مدن المملكة، ووصلنا لين لندن." data-en="In 2018 two friends opened the first branch with half a million riyals. The name came from that amount, and today you will find us across the Kingdom and in London.">عام 2018 صديقين فتحوا أول فرع بنص مليون ريال. ومن هالمبلغ جا الاسم، واليوم تلقانا في مدن المملكة، ووصلنا لين لندن.</p>
+<button type="button" class="filmBtn" id="watchFilmBtn2"><span><span data-ar="شوف الفيلم" data-en="Watch Film">شوف الفيلم</span> <b dir="ltr">00:33</b></span><span class="playMint" id="playMint"></span></button>
+</div>
+<div class="storyImg"><img id="storyImg" alt="رجل بثوب وشماغ أمام فرع هاف مليون" loading="lazy"></div>
+</section>
+<section id="hm-branches" class="branchesSection reveal">
+<div class="branchContent">
+<h2 data-ar="وين تلقانا؟" data-en="Where to find us?">وين تلقانا؟</h2>
+<div class="searchBox branchSearch"><input type="search" id="branchQuery" aria-label="بحث في الفروع"><span id="branchSearchIcon"></span></div>
+<div class="cityRow" id="cityRow"></div>
+<div class="branchList" id="branchList"></div>
+<button type="button" class="allBranches" id="allBranchesBtn" data-ar="كل الفروع في دليل هاف مليون" data-en="All branches in the Half Million directory">كل الفروع في دليل هاف مليون</button>
+</div>
+<div class="branchImgWrap">
+<img id="cafeImg" alt="مقهى هاف مليون الخارجي" loading="lazy">
+<span class="signLogo" dir="ltr">½M</span>
+<div class="badgeWrap" aria-hidden="true">
+<svg class="badgeSvg" viewBox="0 0 120 120"><defs><path id="hmBadgeCircle" d="M60,60 m-44,0 a44,44 0 1,1 88,0 a44,44 0 1,1 -88,0" fill="none"/></defs><text class="badgeText"><textPath href="#hmBadgeCircle">RIYADH • SINCE 2018 • HALF MILLION • </textPath></text></svg>
+<span class="badgeCenter" dir="ltr">½M</span>
+</div>
+</div>
+</section>
+<div class="overlay" id="productOverlay" hidden>
+<div class="modalCard" role="dialog" aria-modal="true" id="productModal">
+<div class="modalImg" id="modalImgWrap">
+<img id="modalImg" alt="">
+<span class="modalSticker" id="modalSticker" hidden></span>
+<button type="button" class="modalFav" id="modalFavBtn" aria-label="المفضلة"></button>
+</div>
+<div class="modalBody">
+<button type="button" class="closeBtn" id="modalCloseBtn" aria-label="إغلاق"></button>
+<h3 id="modalTitle"></h3>
+<p class="modalDesc" id="modalDesc"></p>
+<div class="sizeRow">
+<button type="button" class="sizeOpt on" id="sizeSmallBtn"><b id="sizeSmallLabel"></b><small><span id="sizeSmallPrice"></span> ﷼</small></button>
+<button type="button" class="sizeOpt" id="sizeLargeBtn"><b id="sizeLargeLabel"></b><small><span id="sizeLargePrice"></span> ﷼</small></button>
+</div>
+<label class="cupLabel" for="cupInput"><span id="cupLabelText">اسمك على الكوب</span> <span id="cupLabelOpt">(اختياري)</span></label>
+<input id="cupInput" class="cupInput" type="text" maxlength="18">
+<div class="modalActions">
+<div class="qtyCtl">
+<button type="button" id="qtyMinusBtn" aria-label="إنقاص الكمية"></button>
+<span id="qtyValue">1</span>
+<button type="button" id="qtyPlusBtn" aria-label="زيادة الكمية"></button>
+</div>
+<button type="button" class="btnBlack addBtn" id="addToCartBtn"><span id="addLabel">أضف لطلبك</span><span class="addSep"></span><span id="addPrice">14 ﷼</span></button>
+</div>
+</div>
+</div>
+</div>
+<div class="overlay" id="cartOverlay" hidden>
+<aside class="drawer" role="dialog" aria-modal="true" aria-label="سلة الطلب" id="cartDrawer">
+<div class="drawerHead"><h3 id="cartTitle">طلبك</h3><button type="button" class="closeBtn static" id="cartCloseBtn" aria-label="إغلاق"></button></div>
+<div id="cartContent"></div>
+</aside>
+</div>
+<div class="overlay" id="filmOverlay" hidden>
+<div class="filmCard" role="dialog" aria-modal="true" aria-label="فيلم هاف مليون">
+<button type="button" class="closeBtn onDark" id="filmCloseBtn" aria-label="إغلاق"></button>
+<div class="filmStage" id="filmStage"></div>
+<div class="filmMeta"><b id="filmTitle">فيلم هاف مليون</b><span dir="ltr">00:33</span></div>
+<div class="filmBar"><span id="filmBarSpan"></span></div>
+</div>
+</div>
+<div class="toast" id="toast" role="status" hidden><span id="toastText"></span><button type="button" id="toastViewBtn"></button></div>
+<script>
+const IMG={
+signature:'https://d34c7q5wjf4spy.cloudfront.net/6b348f6347e9b589d5a72122/c58484cc5db7466b93bdde20b5274074561c46f716734bdfb98d16df8e4bad34/6b348f6347e9b589d5a72122_pixelcut_background_removal_1798730294868_0.webp',
+pistachioHero:'https://www.hummingbirdhigh.com/wp-content/uploads/2022/03/pistachio-latte_01_IMG_4345.jpg',
+pistachioCard:'https://www.littlesugarsnaps.com/wp-content/uploads/2024/05/pistachio-latte-square.jpg',
+peach:'https://www.themediterraneandish.com/wp-content/uploads/2025/06/Mediterranean-Dish-Peach-Iced-Tea-LEAD-3.jpg',
+flatWhite:'https://images.pexels.com/photos/39472214/pexels-photo-39472214/free-photo-of-flat-white-coffee-with-heart-latte-art.jpeg',
+affogato:'https://www.insidetherustickitchen.com/wp-content/uploads/2018/07/Affogat-step-4-740x1110-inside-the-rustic-kitchen.jpg',
+coffeeCrunch:'https://cdnimg.webstaurantstore.com/images/products/large/851696/2926851.jpg',
+cookies:'https://sallysbakingaddiction.com/wp-content/uploads/2013/05/stack-of-chocolate-chip-cookies-1.jpg',
+brownie:'https://static.vecteezy.com/system/resources/previews/071/124/287/non_2x/stacked-brownie-squares-with-a-cracked-chocolate-top-on-a-wooden-board-photo.jpg',
+croissant:'https://tasteoffrancemag.com/wp-content/uploads/2020/07/75-Chocolate-Croissants-min.jpg',
+caramelBites:'https://www.garnishandglaze.com/wp-content/uploads/2019/12/salted-chocolate-covered-caramels-12.jpg',
+chocBites:'https://www.verybestbaking.com/sites/g/files/jgfbjl326/files/styles/large/public/recipe-thumbnail/99829-2020_06_09T08_19_20_mrs_ImageRecipes_30148lrg.jpg?itok=euVBWdn1',
+lamington:'https://www.thespruceeats.com/thmb/izFpGQ62Wiv6fmIJkXVtNNgAUnk=/1500x0/filters:no_upscale():max_bytes(150000):strip_icc()/SES-lamington-cake-recipe-256086-b7ee6d18303c423db87bf0752419de02.jpg',
+spanish:'https://www.mygingergarlickitchen.com/wp-content/uploads/2024/08/iced-spanish-latte-recipe-1.jpg',
+hotLatte:'https://jollychef.com/cdn/shop/files/jc-box-card-54297333399843-30348372.webp?v=1797502199',
+matcha:'https://cdn.shopify.com/s/files/1/0681/0507/6845/files/iced-matcha-latte-hero.jpg?v=1783222008',
+cheesecake:'https://freshaprilflours.com/wp-content/uploads/2024/06/cheesecake-RECIPE-CARD.jpg',
+storyMan:'https://cf-st.sc-cdn.net/aps/bolt/aHR0cHM6Ly9jZi1zdC5zYy1jZG4ubmV0L2QvZE1oWDFHQjUyMnpHUHpuUDlqTUt3P2JvPUVna3lBUVJJQWxBWllBRSUzRCZ1Yz0yNQ._RS0,640_FMjpeg',
+cafe:'https://images.trvl-media.com/lodging/22000000/21710000/21701900/21701806/872a6602.jpg?impolicy=resizecrop&rw=575&rh=575&ra=fill'};
+const HERO_SLIDES=[
+{itemId:'signature',label:'سيجنتشر بارد',circle:'#63DEC4',accent:'#3ECDB0',image:IMG.signature,cutout:true},
+{itemId:'pistachio',label:'لاتيه فستق',circle:'#D9EEBC',accent:'#A9D97E',image:IMG.pistachioHero,cutout:false},
+{itemId:'peachTea',label:'آيس تي خوخ',circle:'#FFD9B8',accent:'#FFAD72',image:IMG.peach,cutout:false}];
+const LOGO_POS=[{left:'50%',top:'57%'},{left:'47%',top:'63%'},{left:'44%',top:'58%'}];
+const MENU_ITEMS=[
+{id:'signature',name:'سيجنتشر بارد',desc:'إسبريسو وحليب بارد مع حلاوة السيجنتشر، فوق الثلج.',price:14,priceLarge:18,sizeSmall:'12 أونصة',sizeLarge:'16 أونصة',cats:['featured','cold'],bg:'#DDF6EF',image:IMG.signature,cutout:true},
+{id:'flatWhite',name:'فلات وايت',desc:'دبل إسبريسو مع حليب مبخر خفيف ورغوة حريرية.',price:10,priceLarge:13,sizeSmall:'12 أونصة',sizeLarge:'16 أونصة',cats:['featured','hot'],bg:'#ECE9E2',image:IMG.flatWhite},
+{id:'pistachio',name:'لاتيه فستق بارد',desc:'إسبريسو وحليب بارد مع صوص الفستق الحلبي وفستق مجروش.',price:18,priceLarge:22,sizeSmall:'12 أونصة',sizeLarge:'16 أونصة',cats:['featured','cold'],bg:'#E4F3D6',image:IMG.pistachioCard},
+{id:'croissant',name:'كرواسون شوكولاتة',desc:'كرواسون هش بالزبدة محشو شوكولاتة بلجيكية.',price:10,priceLarge:16,sizeSmall:'قطعة واحدة',sizeLarge:'علبة 4 قطع',cats:['featured','bakery'],bg:'#F7E9DB',image:IMG.croissant},
+{id:'coffeeCrunch',name:'كوفي كرنش',desc:'قهوة مثلجة مخلوطة مع كريمة مخفوقة وصوص كراميل وشوكولاتة.',price:18,priceLarge:22,sizeSmall:'12 أونصة',sizeLarge:'16 أونصة',cats:['featured','dessert'],bg:'#EFE7DC',image:IMG.coffeeCrunch},
+{id:'cookies',name:'كوكيز',desc:'كوكيز طري برقائق الشوكولاتة، يخبز طازج كل يوم.',price:10,priceLarge:18,sizeSmall:'قطعة واحدة',sizeLarge:'علبة 4 قطع',cats:['featured','dessert','bakery'],bg:'#F8F0E4',image:IMG.cookies},
+{id:'affogato',name:'أفوقاتو',desc:'سكوب آيس كريم فانيليا يغرق بإسبريسو ساخن.',price:15,priceLarge:19,sizeSmall:'كوب صغير',sizeLarge:'كوب كبير',cats:['dessert'],bg:'#F4EAD3',image:IMG.affogato},
+{id:'brownie',name:'براوني',desc:'براوني شوكولاتة غني بقلب طري وقشرة مقرمشة.',price:12,priceLarge:20,sizeSmall:'قطعة واحدة',sizeLarge:'علبة 4 قطع',cats:['dessert','bakery'],bg:'#F1E3D8',image:IMG.brownie},
+{id:'caramelBites',name:'كراميل بايتس',desc:'مكعبات كراميل مملح مغطاة بالشوكولاتة الداكنة.',price:12,priceLarge:20,sizeSmall:'علبة صغيرة',sizeLarge:'علبة كبيرة',cats:['dessert'],bg:'#F8EBD6',image:IMG.caramelBites},
+{id:'chocBites',name:'تشوكليت بايتس',desc:'عناقيد شوكولاتة بالمكسرات في قضمة واحدة.',price:14,priceLarge:22,sizeSmall:'علبة صغيرة',sizeLarge:'علبة كبيرة',cats:['dessert'],bg:'#ECE4DB',image:IMG.chocBites},
+{id:'lamington',name:'كيك لامينغتون',desc:'كيك إسفنجي مغطى بالشوكولاتة وجوز الهند المبشور.',price:14,priceLarge:22,sizeSmall:'قطعة واحدة',sizeLarge:'علبة 4 قطع',cats:['dessert','bakery'],bg:'#F9EAE3',image:IMG.lamington},
+{id:'peachTea',name:'آيس تي خوخ',desc:'شاي مثلج بالخوخ الطازج والنعناع فوق الثلج.',price:13,priceLarge:17,sizeSmall:'12 أونصة',sizeLarge:'16 أونصة',cats:['cold'],bg:'#FFE7D2',image:IMG.peach},
+{id:'spanish',name:'سبانش لاتيه بارد',desc:'إسبريسو وحليب بارد مع حليب مكثف محلى على طبقات.',price:15,priceLarge:19,sizeSmall:'12 أونصة',sizeLarge:'16 أونصة',cats:['cold'],bg:'#F3E9D8',image:IMG.spanish},
+{id:'matcha',name:'ماتشا بارد',desc:'ماتشا يابانية مخفوقة مع حليب بارد فوق الثلج.',price:16,priceLarge:20,sizeSmall:'12 أونصة',sizeLarge:'16 أونصة',cats:['cold'],bg:'#E2F2DC',image:IMG.matcha},
+{id:'hotLatte',name:'لاتيه حار',desc:'إسبريسو وحليب مبخر مع رغوة خفيفة في كوب ورقي.',price:11,priceLarge:14,sizeSmall:'12 أونصة',sizeLarge:'16 أونصة',cats:['hot'],bg:'#F0E9DF',image:IMG.hotLatte},
+{id:'cheesecake',name:'تشيز كيك قهوة',desc:'تشيز كيك كريمي بنكهة القهوة وصوص كراميل.',price:16,priceLarge:48,sizeSmall:'شريحة',sizeLarge:'قالب صغير',cats:['bakery','dessert'],bg:'#F6ECE2',image:IMG.cheesecake}];
+const BRANCHES=[
+{id:'r1',name:'التحلية',city:'الرياض'},{id:'r2',name:'التعاون الدائري الشمالي',city:'الرياض'},
+{id:'r3',name:'الدائري الغربي',city:'الرياض'},{id:'r4',name:'العليا',city:'الرياض'},
+{id:'j1',name:'المروة',city:'جدة'},{id:'j2',name:'أبحر الشمالية، طريق الملك سعود',city:'جدة'},
+{id:'j3',name:'البساتين',city:'جدة'},{id:'j4',name:'الحمدانية',city:'جدة'},
+{id:'m1',name:'العزيزية',city:'مكة المكرمة'},{id:'m2',name:'الشوقية',city:'مكة المكرمة'},
+{id:'d1',name:'العوالي',city:'المدينة المنورة'},{id:'d2',name:'قربان',city:'المدينة المنورة'}];
+const CITIES=['الكل','الرياض','جدة','مكة المكرمة','المدينة المنورة'];
+const TABS=[
+{key:'featured',ar:'مختاراتنا',en:'Featured'},{key:'cold',ar:'بارد',en:'Cold'},
+{key:'hot',ar:'حار',en:'Hot'},{key:'dessert',ar:'حلى',en:'Dessert'},
+{key:'bakery',ar:'مخبوزات',en:'Bakery'},{key:'all',ar:'الكل',en:'All'}];
+const svg=(inner,fill)=>`<svg class="ic" viewBox="0 0 24 24" ${fill?'fill="currentColor"':'fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"'} aria-hidden="true">${inner}</svg>`;
+const ICO={
+bag:svg(`<path d="M6 8h12l-1.2 12H7.2L6 8Z"/><path d="M9 8V6a3 3 0 0 1 6 0v2"/>`),
+globe:svg(`<circle cx="12" cy="12" r="9"/><path d="M3 12h18"/><path d="M12 3c2.8 3.4 2.8 14.6 0 18"/><path d="M12 3c-2.8 3.4-2.8 14.6 0 18"/>`),
+play:svg(`<path d="M9 7.2v9.6c0 .8.9 1.3 1.6.9l7-4.8c.6-.4.6-1.4 0-1.8l-7-4.8c-.7-.4-1.6.1-1.6.9Z"/>`,true),
+grid:svg(`<rect x="4" y="4" width="7" height="7" rx="1.6"/><rect x="13" y="4" width="7" height="7" rx="1.6"/><rect x="4" y="13" width="7" height="7" rx="1.6"/><rect x="13" y="13" width="7" height="7" rx="1.6"/>`,true),
+search:svg(`<circle cx="11" cy="11" r="7"/><path d="m20 20-3.8-3.8"/>`),
+plus:svg(`<path d="M12 5v14M5 12h14"/>`),
+minus:svg(`<path d="M5 12h14"/>`),
+x:svg(`<path d="M6 6l12 12M18 6L6 18"/>`),
+pin:svg(`<path d="M12 21s-6.2-5.6-6.2-10.2a6.2 6.2 0 1 1 12.4 0C18.2 15.4 12 21 12 21Z"/><circle cx="12" cy="10.6" r="2.2"/>`),
+trash:svg(`<path d="M4 7h16"/><path d="M10 7V5h4v2"/><path d="M6.5 7l1 13h9l1-13"/><path d="M10 11v5M14 11v5"/>`)};
+const heart=f=>svg(`<path d="M12 20.7C7.2 16.6 3.4 13.3 3.4 9.5c0-2.6 1.9-4.4 4.3-4.4 1.6 0 3.2.9 4.3 2.3 1.1-1.4 2.7-2.3 4.3-2.3 2.4 0 4.3 1.8 4.3 4.4 0 3.8-3.8 7.1-8.6 11.2Z"/>`,f);
+const $=id=>document.getElementById(id);
+const prefersReduced=()=>matchMedia('(prefers-reduced-motion: reduce)').matches;
+let en=false,slideIdx=0,slidePauseUntil=0,stageHover=false,scrollAnim=0;
+let menuCat='featured',menuQuery='',showMenuSearch=false,favOnly=false;
+let branchCity='الكل',branchQuery='',selectedBranch='r1';
+let selected=null,sizeIdx=0,qty=1;
+let cart=[],favorites=[],cupName='',cupItemId='';
+try{const s=JSON.parse(localStorage.getItem('hm-site-v1')||'{}');cart=Array.isArray(s.cart)?s.cart:[];favorites=Array.isArray(s.favorites)?s.favorites:[];cupName=s.cupName||'';cupItemId=s.cupItemId||''}catch(e){}
+function persist(){try{localStorage.setItem('hm-site-v1',JSON.stringify({cart,favorites,cupName,cupItemId}))}catch(e){}}
+const L=(ar,enText)=>en?enText:ar;
+const cartCount=()=>cart.reduce((s,c)=>s+c.qty,0);
+const cartTotal=()=>cart.reduce((s,c)=>s+c.qty*c.unitPrice,0);
+function headerOffset(){const h=$('hmHeader');return h?h.offsetHeight+12:84}
+function setActiveNav(key){document.querySelectorAll('.navBtn').forEach(b=>{const on=b.dataset.nav===key;b.classList.toggle('on',on);if(on)b.setAttribute('aria-current','true');else b.removeAttribute('aria-current')})}
+function goTo(id,key){
+setActiveNav(key);
+const el=$(id);if(!el)return;
+if(scrollAnim)cancelAnimationFrame(scrollAnim);
+const start=window.scrollY;
+const dest=Math.max(0,start+el.getBoundingClientRect().top-headerOffset());
+const dist=dest-start;
+if(prefersReduced()||Math.abs(dist)<4){window.scrollTo(0,dest);return}
+const prev=document.documentElement.style.scrollBehavior;
+document.documentElement.style.scrollBehavior='auto';
+const dur=Math.min(950,Math.max(450,420+Math.abs(dist)*0.32));
+const t0=performance.now();
+const ease=t=>t<0.5?4*t*t*t:1-Math.pow(-2*t+2,3)/2;
+const step=now=>{const p=Math.min(1,(now-t0)/dur);window.scrollTo(0,start+dist*ease(p));if(p<1)scrollAnim=requestAnimationFrame(step);else{document.documentElement.style.scrollBehavior=prev;scrollAnim=0}};
+scrollAnim=requestAnimationFrame(step);
+}
+function cancelScroll(){if(scrollAnim){cancelAnimationFrame(scrollAnim);scrollAnim=0;document.documentElement.style.scrollBehavior=''}}
+addEventListener('wheel',cancelScroll,{passive:true});
+addEventListener('touchmove',cancelScroll,{passive:true});
+let spyTick=false;
+function updateScrollspy(){
+if(spyTick)return;spyTick=true;
+requestAnimationFrame(()=>{
+spyTick=false;
+const probe=headerOffset()+Math.min(220,innerHeight*0.35);
+let cur='home';
+[['hm-home','home'],['hm-menu','menu'],['hm-story','story'],['hm-branches','branches']].forEach(([id,key])=>{const el=$(id);if(el&&el.getBoundingClientRect().top<=probe)cur=key});
+setActiveNav(cur);
+});
+}
+addEventListener('scroll',updateScrollspy,{passive:true});
+addEventListener('resize',updateScrollspy);
+function touchSlide(){slidePauseUntil=Date.now()+8000}
+function setSlide(i){
+slideIdx=(i+HERO_SLIDES.length)%HERO_SLIDES.length;
+const s=HERO_SLIDES[slideIdx];
+$('stageCircle').style.background=s.circle;
+$('stageCircle').setAttribute('aria-label',s.label);
+document.documentElement.style.setProperty('--accent',s.accent);
+document.querySelectorAll('.heroSlide').forEach((el,k)=>el.classList.toggle('on',k===slideIdx));
+document.querySelectorAll('.thumb').forEach((el,k)=>{el.classList.toggle('on',k===slideIdx);if(k===slideIdx)el.setAttribute('aria-current','true');else el.removeAttribute('aria-current')});
+const label=$('slideLabelText');
+label.textContent=s.label;
+label.classList.remove('slideLabelText');void label.offsetWidth;label.classList.add('slideLabelText');
+const sticker=$('heroSticker');
+if(cupName&&cupItemId===s.itemId){sticker.textContent=cupName;sticker.hidden=false}else sticker.hidden=true;
+}
+setInterval(()=>{
+if(stageHover||selected||!$('productOverlay').hidden||!$('cartOverlay').hidden||!$('filmOverlay').hidden)return;
+if(prefersReduced()||Date.now()<slidePauseUntil)return;
+setSlide(slideIdx+1);
+},5200);
+function renderSlides(){
+$('heroSlides').innerHTML=HERO_SLIDES.map((s,i)=>`
+<span class="heroSlide${i===0?' on':''}" aria-hidden="${i!==0}">
+<img class="${s.cutout?'heroImg cutout':'heroImg photo'}" src="${s.image}" alt="${i===0?s.label:''}">
+<span class="cupLogo" dir="ltr" style="left:${LOGO_POS[i].left};top:${LOGO_POS[i].top}">½M</span>
+</span>`).join('');
+$('thumbs').innerHTML=HERO_SLIDES.map((s,i)=>`<button type="button" class="thumb${i===0?' on':''}" data-slide="${i}" aria-label="${s.label}"><img src="${s.image}" alt=""></button>`).join('');
+document.querySelectorAll('.thumb').forEach(b=>b.addEventListener('click',()=>{touchSlide();setSlide(+b.dataset.slide)}));
+}
+function renderMarquee(){
+const group=`<div class="mqGroup"><span>HALF MILLION</span><span class="mqStar">*</span><span>نصك الثاني</span><span class="mqBean"></span><span>½M</span><span class="mqStar">*</span><span>هاف مليون</span><span class="mqCup">${ICO.bag}</span></div>`;
+$('marqueeTrack').innerHTML=group.repeat(4);
+}
+function syncToolBtns(){
+$('favFilterBtn').classList.toggle('on',favOnly);
+$('favFilterBtn').setAttribute('aria-pressed',favOnly);
+$('menuSearchBtn').classList.toggle('on',showMenuSearch);
+$('menuSearchBtn').setAttribute('aria-expanded',showMenuSearch);
+}
+function renderMenu(){
+$('tabsRow').innerHTML=TABS.map(t=>`<button type="button" class="tabBtn${menuCat===t.key?' on':''}" data-tab="${t.key}" aria-pressed="${menuCat===t.key}">${L(t.ar,t.en)}</button>`).join('');
+document.querySelectorAll('.tabBtn').forEach(b=>b.addEventListener('click',()=>{menuCat=b.dataset.tab;renderMenu()}));
+const q=menuQuery.trim();
+const items=MENU_ITEMS.filter(item=>{
+if(menuCat!=='all'&&!item.cats.includes(menuCat))return false;
+if(favOnly&&!favorites.includes(item.id))return false;
+if(q&&!(item.name+item.desc).includes(q))return false;
+return true;
+});
+const content=$('menuContent');
+if(!items.length){
+content.innerHTML=`<div class="emptyState fadeSwap"><p>${favOnly?'لسه ما عندك مفضلة هنا':'لا توجد أصناف مطابقة'}</p><button type="button" class="btnSmall" id="resetMenuBtn">${L('عرض الكل','Show All')}</button></div>`;
+$('resetMenuBtn').addEventListener('click',()=>{favOnly=false;menuQuery='';$('menuQuery').value='';menuCat='all';syncToolBtns();renderMenu()});
+return;
+}
+content.innerHTML=`<div class="menuGrid">${items.map(item=>{
+const fav=favorites.includes(item.id);
+return `<article class="menuCard">
+<div class="cardMedia" style="background:${item.bg}" data-open="${item.id}">
+<img class="${item.cutout?'cutoutImg':''}" src="${item.image}" alt="${item.name}" loading="lazy">
+<button type="button" class="favBtn" data-fav="${item.id}" aria-label="المفضلة" aria-pressed="${fav}">${heart(fav)}</button>
+</div>
+<div class="cardBody">
+<div class="cardText"><h3>${item.name}</h3><p class="priceLine"><span>${item.price}</span><span class="rial">﷼</span></p></div>
+<button type="button" class="plusBtn" data-open="${item.id}" aria-label="فتح ${item.name}">${ICO.plus}</button>
+</div>
+</article>`;
+}).join('')}</div>`;
+content.querySelectorAll('[data-open]').forEach(el=>el.addEventListener('click',()=>openProduct(MENU_ITEMS.find(m=>m.id===el.dataset.open))));
+content.querySelectorAll('[data-fav]').forEach(el=>el.addEventListener('click',ev=>{ev.stopPropagation();toggleFav(el.dataset.fav)}));
+}
+function toggleFav(id){favorites=favorites.includes(id)?favorites.filter(f=>f!==id):[...favorites,id];persist();renderMenu();syncModalFav()}
+function renderBranches(){
+$('cityRow').innerHTML=CITIES.map(c=>`<button type="button" class="cityBtn${branchCity===c?' on':''}" data-city="${c}" aria-pressed="${branchCity===c}">${c}</button>`).join('');
+document.querySelectorAll('.cityBtn').forEach(b=>b.addEventListener('click',()=>{branchCity=b.dataset.city;renderBranches()}));
+const q=branchQuery.trim();
+const list=BRANCHES.filter(b=>{if(branchCity!=='الكل'&&b.city!==branchCity)return false;if(q&&!(b.name+b.city).includes(q))return false;return true});
+const wrap=$('branchList');
+const key=branchCity+'|'+q;
+if(wrap.dataset.key!==key){wrap.dataset.key=key;wrap.classList.remove('fadeSwap');void wrap.offsetWidth;wrap.classList.add('fadeSwap')}
+if(!list.length){wrap.innerHTML=`<p class="emptyState">${L('لا توجد فروع مطابقة لبحثك','No branches match your search')}</p>`;return}
+wrap.innerHTML=list.map(b=>`
+<button type="button" class="branchRow${selectedBranch===b.id?' on':''}" data-branch="${b.id}" aria-pressed="${selectedBranch===b.id}">
+<span class="pinWrap">${ICO.pin}</span>
+<span class="branchText"><b>${b.name}</b><small>${b.city}</small></span>
+<span class="branchArrow">‹</span>
+</button>`).join('');
+wrap.querySelectorAll('[data-branch]').forEach(el=>el.addEventListener('click',()=>{selectedBranch=el.dataset.branch;renderBranches()}));
+}
+function lockScroll(on){document.body.style.overflow=on?'hidden':''}
+function openOverlay(el){el.hidden=false;lockScroll(true)}
+function closeWithAnim(el,done){
+if(prefersReduced()){el.hidden=true;done&&done();return}
+el.classList.add('leaving');
+setTimeout(()=>{el.hidden=true;el.classList.remove('leaving');done&&done()},220);
+}
+function anyOverlayOpen(){return !($('productOverlay').hidden&&$('cartOverlay').hidden&&$('filmOverlay').hidden)}
+function currentPrice(){return selected?(sizeIdx===0?selected.price:selected.priceLarge):0}
+function currentSize(){return selected?(sizeIdx===0?selected.sizeSmall:selected.sizeLarge):''}
+function syncModalFav(){
+if(!selected)return;
+const fav=favorites.includes(selected.id);
+$('modalFavBtn').innerHTML=heart(fav);
+$('modalFavBtn').setAttribute('aria-pressed',fav);
+}
+function syncModal(){
+if(!selected)return;
+$('modalTitle').textContent=selected.name;
+$('modalDesc').textContent=selected.desc;
+$('sizeSmallLabel').textContent=selected.sizeSmall;
+$('sizeLargeLabel').textContent=selected.sizeLarge;
+$('sizeSmallPrice').textContent=selected.price;
+$('sizeLargePrice').textContent=selected.priceLarge;
+$('sizeSmallBtn').classList.toggle('on',sizeIdx===0);
+$('sizeLargeBtn').classList.toggle('on',sizeIdx===1);
+$('qtyValue').textContent=qty;
+$('addPrice').textContent=(currentPrice()*qty)+' ﷼';
+const name=$('cupInput').value.trim();
+const sticker=$('modalSticker');
+if(name){sticker.textContent=name;sticker.hidden=false}else sticker.hidden=true;
+syncModalFav();
+}
+function openProduct(item){
+selected=item;sizeIdx=0;qty=1;$('cupInput').value='';
+const img=$('modalImg');
+img.src=item.image;img.alt=item.name;
+img.className=item.cutout?'modalImgCut':'modalImgPhoto';
+$('modalImgWrap').style.background=item.bg;
+$('productModal').setAttribute('aria-label',item.name);
+syncModal();
+openOverlay($('productOverlay'));
+}
+function closeProduct(cb){
+if($('productOverlay').hidden)return;
+selected=null;
+closeWithAnim($('productOverlay'),()=>{if(!anyOverlayOpen())lockScroll(false);cb&&cb()});
+}
+function renderCartBtn(){
+const n=cartCount();
+$('cartBtn').innerHTML=`${ICO.bag}<span>${n}</span>`;
+$('cartBtn').classList.toggle('hasItems',n>0);
+}
+function renderCart(){
+renderCartBtn();
+const content=$('cartContent');
+if(!cart.length){
+content.innerHTML=`<div class="emptyState"><p>${L('سلتك فاضية لسه','Your cart is still empty')}</p><button type="button" class="btnSmall" id="cartBrowseBtn">${L('تصفح المنيو','Browse Menu')}</button></div>`;
+$('cartBrowseBtn').addEventListener('click',()=>closeCart(()=>goTo('hm-menu','menu')));
+return;
+}
+content.innerHTML=`
+<div class="drawerList">${cart.map(c=>`
+<div class="drawerItem">
+<img src="${c.image}" alt="">
+<div class="drawerItemText"><b>${c.name}</b><small>${c.sizeLabel}${c.cupName?' • '+c.cupName:''}</small><span class="priceLine"><span>${c.unitPrice*c.qty}</span><span class="rial">﷼</span></span></div>
+<div class="drawerItemCtl">
+<div class="qtyCtl small">
+<button type="button" data-dec="${c.key}" aria-label="إنقاص">${ICO.minus}</button><span>${c.qty}</span><button type="button" data-inc="${c.key}" aria-label="زيادة">${ICO.plus}</button>
+</div>
+<button type="button" class="trashBtn" data-del="${c.key}" aria-label="حذف">${ICO.trash}</button>
+</div>
+</div>`).join('')}
+</div>
+<div class="drawerFoot">
+<div class="totalRow"><span>${L('المجموع','Total')}</span><b><span>${cartTotal()}</span> ﷼</b></div>
+<p class="drawerNote">${L('طلب تجريبي للعرض — الدفع والاستلام في الفرع.','Demo order for preview — payment and pickup at the branch.')}</p>
+<button type="button" class="btnBlack fullBtn" id="cartContinueBtn">${L('متابعة التصفح','Continue Browsing')}</button>
+</div>`;
+content.querySelectorAll('[data-inc]').forEach(b=>b.addEventListener('click',()=>changeQty(b.dataset.inc,1)));
+content.querySelectorAll('[data-dec]').forEach(b=>b.addEventListener('click',()=>changeQty(b.dataset.dec,-1)));
+content.querySelectorAll('[data-del]').forEach(b=>b.addEventListener('click',()=>{cart=cart.filter(c=>c.key!==b.dataset.del);persist();renderCart()}));
+$('cartContinueBtn').addEventListener('click',()=>closeCart());
+}
+function changeQty(key,delta){cart=cart.map(c=>c.key===key?{...c,qty:c.qty+delta}:c).filter(c=>c.qty>0);persist();renderCart()}
+function openCart(){renderCart();openOverlay($('cartOverlay'))}
+function closeCart(cb){
+if($('cartOverlay').hidden)return;
+closeWithAnim($('cartOverlay'),()=>{if(!anyOverlayOpen())lockScroll(false);cb&&cb()});
+}
+let toastTimer=null;
+function showToast(){
+const t=$('toast');
+$('toastText').textContent='✓ '+L('أضفنا لطلبك','Added to your order');
+$('toastViewBtn').textContent=L('عرض الطلب','View Order');
+t.hidden=false;t.classList.remove('leaving');
+clearTimeout(toastTimer);
+toastTimer=setTimeout(()=>dismissToast(),3200);
+}
+function dismissToast(cb){
+const t=$('toast');
+if(t.hidden){cb&&cb();return}
+clearTimeout(toastTimer);
+if(prefersReduced()){t.hidden=true;cb&&cb();return}
+t.classList.add('leaving');
+setTimeout(()=>{t.hidden=true;t.classList.remove('leaving');cb&&cb()},200);
+}
+function handleAdd(){
+if(!selected)return;
+const name=$('cupInput').value.trim();
+const item={key:selected.id+'|'+currentSize()+'|'+name,itemId:selected.id,name:selected.name,sizeLabel:currentSize(),cupName:name,qty,unitPrice:currentPrice(),image:selected.image};
+const ex=cart.find(c=>c.key===item.key);
+if(ex)ex.qty+=item.qty;else cart.push(item);
+if(name){cupName=name;cupItemId=selected.id}
+persist();renderCart();setSlide(slideIdx);
+closeProduct(()=>setTimeout(showToast,prefersReduced()?0:230));
+}
+const FILM_IMAGES=[IMG.storyMan,IMG.cafe,IMG.signature];
+let filmIdx=0,filmTimer=null;
+function renderFilm(){
+$('filmStage').innerHTML=FILM_IMAGES.map((src,i)=>`<img src="${src}" alt="${i===filmIdx?'فيلم هاف مليون':''}" aria-hidden="${i!==filmIdx}" class="${i===filmIdx?'on':''}">`).join('');
+}
+function openFilm(){
+filmIdx=0;renderFilm();
+const bar=$('filmBarSpan').cloneNode(false);bar.removeAttribute('id');$('filmBarSpan').replaceWith(bar);bar.id='filmBarSpan';
+openOverlay($('filmOverlay'));
+clearInterval(filmTimer);
+filmTimer=setInterval(()=>{
+filmIdx=(filmIdx+1)%3;
+document.querySelectorAll('.filmStage>img').forEach((img,i)=>{img.classList.toggle('on',i===filmIdx);img.setAttribute('aria-hidden',i!==filmIdx)});
+},2800);
+}
+function closeFilm(){
+if($('filmOverlay').hidden)return;
+clearInterval(filmTimer);
+closeWithAnim($('filmOverlay'),()=>{if(!anyOverlayOpen())lockScroll(false)});
+}
+function applyLang(){
+document.documentElement.lang=en?'en':'ar';
+document.documentElement.dir=en?'ltr':'rtl';
+document.querySelectorAll('[data-ar]').forEach(el=>{el.textContent=en?el.dataset.en:el.dataset.ar});
+$('h1ar').hidden=en;$('h1en').hidden=!en;
+$('langBtn').innerHTML=`${ICO.globe}<span>${en?'AR':'EN'}</span>`;
+$('browseMenuBtn').innerHTML=`${ICO.grid}<span>${L('تصفح المنيو','Browse Menu')}</span>`;
+$('filmTitle').textContent=L('فيلم هاف مليون','Half Million Film');
+$('cartTitle').textContent=L('طلبك','Your Order');
+$('addLabel').textContent=L('أضف لطلبك','Add to Order');
+$('cupLabelText').textContent=L('اسمك على الكوب','Your name on the cup');
+$('cupLabelOpt').textContent=L('(اختياري)','(optional)');
+$('menuQuery').placeholder=L('ابحث في المنيو','Search the menu');
+$('branchQuery').placeholder=L('ابحث بالمدينة أو الحي','Search by city or district');
+$('cupInput').placeholder=L('اكتب الاسم هنا','Write the name here');
+renderMenu();renderBranches();renderCart();syncModal();
+updateScrollspy();
+}
+function init(){
+$('langBtn').innerHTML=`${ICO.globe}<span>EN</span>`;
+$('cartCloseBtn').innerHTML=ICO.x;
+$('modalCloseBtn').innerHTML=ICO.x;
+$('filmCloseBtn').innerHTML=ICO.x;
+$('qtyMinusBtn').innerHTML=ICO.minus;
+$('qtyPlusBtn').innerHTML=ICO.plus;
+$('menuSearchIcon').innerHTML=ICO.search;
+$('branchSearchIcon').innerHTML=ICO.search;
+$('playCircle1').innerHTML=ICO.play;
+$('playMint').innerHTML=ICO.play;
+$('favFilterBtn').innerHTML=heart(false);
+$('menuSearchBtn').innerHTML=ICO.search;
+$('storyImg').src=IMG.storyMan;
+$('cafeImg').src=IMG.cafe;
+renderSlides();renderMarquee();
+$('stageWrap').addEventListener('pointerenter',()=>stageHover=true);
+$('stageWrap').addEventListener('pointerleave',()=>stageHover=false);
+$('stageWrap').addEventListener('focus',()=>stageHover=true);
+$('stageWrap').addEventListener('blur',()=>stageHover=false);
+$('slidePrev').addEventListener('click',()=>{touchSlide();setSlide(slideIdx-1)});
+$('slideNext').addEventListener('click',()=>{touchSlide();setSlide(slideIdx+1)});
+const heroOpen=()=>openProduct(MENU_ITEMS.find(m=>m.id===HERO_SLIDES[slideIdx].itemId));
+$('stageCircle').addEventListener('click',heroOpen);
+$('stageCircle').addEventListener('keydown',e=>{if(e.key==='Enter')heroOpen()});
+document.querySelectorAll('.navBtn').forEach(b=>b.addEventListener('click',()=>goTo(b.dataset.target,b.dataset.nav)));
+$('logoBtn').addEventListener('click',()=>goTo('hm-home','home'));
+$('browseMenuBtn').addEventListener('click',()=>goTo('hm-menu','menu'));
+$('watchFilmBtn1').addEventListener('click',openFilm);
+$('watchFilmBtn2').addEventListener('click',openFilm);
+$('langBtn').addEventListener('click',()=>{en=!en;applyLang()});
+$('cartBtn').addEventListener('click',openCart);
+$('favFilterBtn').addEventListener('click',()=>{favOnly=!favOnly;syncToolBtns();renderMenu()});
+$('menuSearchBtn').addEventListener('click',()=>{
+showMenuSearch=!showMenuSearch;syncToolBtns();
+$('menuSearchWrap').hidden=!showMenuSearch;
+if(showMenuSearch)$('menuQuery').focus();
+});
+$('menuQuery').addEventListener('input',e=>{menuQuery=e.target.value;renderMenu()});
+$('branchQuery').addEventListener('input',e=>{branchQuery=e.target.value;renderBranches()});
+$('allBranchesBtn').addEventListener('click',()=>{branchCity='الكل';branchQuery='';$('branchQuery').value='';renderBranches()});
+$('modalCloseBtn').addEventListener('click',()=>closeProduct());
+$('productOverlay').addEventListener('click',e=>{if(e.target===$('productOverlay'))closeProduct()});
+$('sizeSmallBtn').addEventListener('click',()=>{sizeIdx=0;syncModal()});
+$('sizeLargeBtn').addEventListener('click',()=>{sizeIdx=1;syncModal()});
+$('qtyMinusBtn').addEventListener('click',()=>{qty=Math.max(1,qty-1);syncModal()});
+$('qtyPlusBtn').addEventListener('click',()=>{qty+=1;syncModal()});
+$('cupInput').addEventListener('input',syncModal);
+$('modalFavBtn').addEventListener('click',()=>{if(selected)toggleFav(selected.id)});
+$('addToCartBtn').addEventListener('click',handleAdd);
+$('cartCloseBtn').addEventListener('click',()=>closeCart());
+$('cartOverlay').addEventListener('click',e=>{if(e.target===$('cartOverlay'))closeCart()});
+$('filmCloseBtn').addEventListener('click',closeFilm);
+$('filmOverlay').addEventListener('click',e=>{if(e.target===$('filmOverlay'))closeFilm()});
+$('toastViewBtn').addEventListener('click',()=>dismissToast(openCart));
+document.addEventListener('keydown',e=>{if(e.key==='Escape'){closeProduct();closeCart();closeFilm()}});
+if(!('IntersectionObserver' in window)||prefersReduced()){
+document.querySelectorAll('.reveal').forEach(el=>el.classList.add('revealed'));
+}else{
+const io=new IntersectionObserver(entries=>{
+entries.forEach(entry=>{if(entry.isIntersecting){entry.target.classList.add('revealed');io.unobserve(entry.target)}});
+},{threshold:0.1,rootMargin:'0px 0px -6% 0px'});
+document.querySelectorAll('.reveal').forEach(el=>io.observe(el));
+}
+applyLang();
+setSlide(0);
+updateScrollspy();
+}
+init();
+</script>
+</body>
+</html>
